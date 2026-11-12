@@ -578,9 +578,9 @@
     "m_PerRendererData": true,
     "m_customAttributes": [],
     "m_Value": {
-        "r": 5.584905624389648,
-        "g": 0.0,
-        "b": 0.05412531644105911,
+        "r": 5.584904670715332,
+        "g": 1.4355214834213257,
+        "b": 0.0,
         "a": 1.0
     },
     "isMainColor": false,

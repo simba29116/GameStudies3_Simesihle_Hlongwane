@@ -1,43 +1,28 @@
 using UnityEngine;
-using System.Collections;
-
-
 
 public class InfiniteAmmoBase : PickUpBase
 {
     [SerializeField] private float duration = 10f;
 
-    private static Coroutine activeCoroutine;
     public UniversalPowerupBar PowerupBar;
 
-    protected override void ApplyEffect(GameObject Player) //This is currently not working!!!!!!!!
+    protected override void ApplyEffect(GameObject player)
     {
-        PowerupBar.StartTimer(duration, Color.yellow); 
-
-        HitScanFinal gun = Player.GetComponent<HitScanFinal>();
-        Debug.Log(gun);
+        HitScanFinal gun = player.GetComponentInChildren<HitScanFinal>();
 
         if (gun == null)
-            return;
-
-        if (activeCoroutine != null)
         {
-            StopCoroutine(activeCoroutine);
+            Debug.LogWarning("Could not find HitScanFinal on player.");
+            return;
         }
 
-        activeCoroutine = StartCoroutine(InfiniteAmmoRoutine(gun));
-    }
+        if (PowerupBar != null)
+        {
+            PowerupBar.StartTimer(duration, Color.yellow);
+        }
 
-    private IEnumerator InfiniteAmmoRoutine(HitScanFinal gun)
-    {
-        float originalHeatPerShot = gun.HeatPerShot;
+        gun.ActivateInfiniteAmmo(duration);
 
-        gun.HeatPerShot = 0f;
-
-        yield return new WaitForSeconds(duration);
-
-        gun.HeatPerShot = originalHeatPerShot;
-
-        activeCoroutine = null;
+        Debug.Log($"Infinite Ammo Activated for {duration} seconds");
     }
 }

@@ -47,6 +47,11 @@ public class LandingPage : MonoBehaviour
         Application.Quit();
     }
 
+    public void Tutorial()
+    {
+       SceneManager.LoadScene("Tutorial");
+    }
+
     public void PauseGame()
     {
         Pausemenu.SetActive(true);
@@ -71,7 +76,7 @@ public class LandingPage : MonoBehaviour
     public void PlayGame1()
     {
 
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Level1");
     }
 
 

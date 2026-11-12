@@ -35,17 +35,34 @@ public class HitScanFinal : MonoBehaviour
     public float CooldownThreshold = 30f;
     private bool isOverheated;
 
-  
+    [Header("Bullet Trail")]
+    public float BulletSpeed = 200f;
 
     [Header("UI")]
     public Image HeatBar;
-    public Image OverheatWarning; 
-    
+    public Image OverheatWarning;
+
+    [Header(("Powerup InfiniteAmmo"))]
+    private Coroutine infiniteAmmoCoroutine;
+    private float originalHeatPerShot;
+
+    [Header("Accuracy")]
+    public bool FirstShotAccuracy = true;
+
+    public float BaseSpread = 0f;
+    public float MaxSpread = 0.25f;
+    public float SpreadIncreasePerShot = 0.02f;
+    public float SpreadRecoveryRate = 0.15f;
+
+    public float FirstShotResetTime = 0.5f;
+
+    private float currentSpread;
 
 
 
     private float LastShootTime;
     private bool isShooting;
+    public bool HasShot;
 
     private PlayerInput playerInput;
     private InputAction shootAction;
@@ -60,7 +77,8 @@ public class HitScanFinal : MonoBehaviour
 
     private void Start()
     {
-        
+        currentSpread = BaseSpread;
+
         UpdateHeatUI();
         showimage();
     }
@@ -79,6 +97,7 @@ public class HitScanFinal : MonoBehaviour
 
     private void Shooting(InputAction.CallbackContext ctx)
     {
+        HasShot = true;
         isShooting = true;
     }
 
@@ -111,6 +130,8 @@ public class HitScanFinal : MonoBehaviour
             Shoot();
         }
 
+
+        currentSpread = Mathf.MoveTowards(currentSpread,BaseSpread,SpreadRecoveryRate * Time.deltaTime); 
     }
 
     public void Shoot()
@@ -126,6 +147,9 @@ public class HitScanFinal : MonoBehaviour
         UpdateHeatUI();
 
         LastShootTime = Time.time;
+
+        currentSpread += SpreadIncreasePerShot;
+        currentSpread = Mathf.Clamp(currentSpread,BaseSpread,MaxSpread );
 
         // Muzzle Flash
         SpawnMuzzleFlash();
@@ -198,34 +222,40 @@ public class HitScanFinal : MonoBehaviour
     {
         Vector3 direction = RayCastPoint.forward;
 
-        if (AddBulletSpread)
-        {
-            direction += new Vector3(
-                Random.Range(-BulletSpread.x, BulletSpread.x),
-                Random.Range(-BulletSpread.y, BulletSpread.y),
-                Random.Range(-BulletSpread.z, BulletSpread.z));
-        }
+        bool firstAccurateShot =
+            FirstShotAccuracy &&
+            Time.time - LastShootTime >= FirstShotResetTime;
+
+        float spreadAmount = firstAccurateShot ? 0f : currentSpread;
+
+        // Horizontal spread only
+        direction += RayCastPoint.right *
+            Random.Range(-spreadAmount, spreadAmount);
 
         return direction.normalized;
     }
 
+
     private IEnumerator AnimateTrail(
-        TrailRenderer trail,
-        Vector3 hitPoint)
+     TrailRenderer trail,
+     Vector3 hitPoint)
     {
-        float time = 0f;
         Vector3 startPosition = trail.transform.position;
 
-        while (time < 1f)
+        float distance = Vector3.Distance(startPosition, hitPoint);
+        float travelTime = distance / BulletSpeed;
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < travelTime)
         {
-            trail.transform.position =
-                Vector3.Lerp(
-                    startPosition,
-                    hitPoint,
-                    time);
+            float t = elapsedTime / travelTime;
 
-            time += Time.deltaTime / trail.time;
+            trail.transform.position = Vector3.Lerp(
+                startPosition,
+                hitPoint,t);
 
+            elapsedTime += Time.deltaTime;
             yield return null;
         }
 
@@ -318,5 +348,32 @@ public class HitScanFinal : MonoBehaviour
         OverheatWarning.gameObject.SetActive(true);
     }
 
+
+    public void ActivateInfiniteAmmo(float duration)
+    {
+        if (infiniteAmmoCoroutine != null)
+        {
+            StopCoroutine(infiniteAmmoCoroutine);
+        }
+
+        infiniteAmmoCoroutine = StartCoroutine(InfiniteAmmoRoutine(duration));
+    }
+
+    private IEnumerator InfiniteAmmoRoutine(float duration)
+    {
+        originalHeatPerShot = HeatPerShot;
+
+        HeatPerShot = 0f;
+
+        Debug.Log("Infinite Ammo Started");
+
+        yield return new WaitForSeconds(duration);
+
+        HeatPerShot = originalHeatPerShot;
+
+        Debug.Log("Infinite Ammo Ended");
+
+        infiniteAmmoCoroutine = null;
+    }
 }
 

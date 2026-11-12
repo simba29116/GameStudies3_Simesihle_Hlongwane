@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public abstract class PickUpBase : MonoBehaviour
 {
     [Header("Pickup Settings")]
@@ -8,7 +7,7 @@ public abstract class PickUpBase : MonoBehaviour
 
     protected virtual void Start()
     {
-        Destroy(gameObject, lifetime);
+        Invoke(nameof(DisablePickup), lifetime);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -18,8 +17,13 @@ public abstract class PickUpBase : MonoBehaviour
 
         ApplyEffect(other.gameObject);
 
-        Destroy(gameObject);
+        DisablePickup();
     }
 
-    protected abstract void ApplyEffect(GameObject player); 
+    private void DisablePickup()
+    {
+        gameObject.SetActive(false);
+    }
+
+    protected abstract void ApplyEffect(GameObject player);
 }

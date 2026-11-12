@@ -21,8 +21,8 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: New Material
-  m_Shader: {fileID: -6465566751694194690, guid: 1db48852b14aefa44969aed9d0970dde, type: 3}
-  m_Parent: {fileID: -876546973899608171, guid: 1db48852b14aefa44969aed9d0970dde, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: c9beba8b829a33647a03f632a5f8276c, type: 3}
+  m_Parent: {fileID: 2100000, guid: 3a9fa45ed21296549afca6ad47c2322d, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []

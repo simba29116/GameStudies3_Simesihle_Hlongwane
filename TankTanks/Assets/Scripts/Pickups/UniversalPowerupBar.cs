@@ -1,44 +1,48 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+
 public class UniversalPowerupBar : MonoBehaviour
 {
     [SerializeField] private Image fillImage;
-    [SerializeField] private GameObject barParent;
 
-    private float maxTime;
-    private float currentTime;
-    private bool isActive;
+    private Coroutine activeTimer;
 
     private void Start()
     {
         
     }
 
-    private void Update()
-    {
-        if (!isActive)
-            return;
-
-        currentTime -= Time.deltaTime;
-
-        fillImage.fillAmount = currentTime / maxTime;
-
-        if (currentTime <= 0)
-        {
-            isActive = false;
-            
-        }
-    }
-
     public void StartTimer(float duration, Color barColor)
     {
-        maxTime = duration;
-        currentTime = duration;
+        if (activeTimer != null)
+        {
+            StopCoroutine(activeTimer);
+        }
+
+        activeTimer = StartCoroutine(TimerRoutine(duration, barColor));
+    }
+
+    private IEnumerator TimerRoutine(float duration, Color barColor)
+    {
+     
 
         fillImage.color = barColor;
-        fillImage.fillAmount = 1f;
 
-        isActive = true;
-       
+        float timeRemaining = duration;
+
+        while (timeRemaining > 0)
+        {
+            timeRemaining -= Time.deltaTime;
+
+            fillImage.fillAmount = timeRemaining / duration;
+
+            yield return null;
+        }
+
+        fillImage.fillAmount = 0f;
+
+
+        activeTimer = null;
     }
 }

@@ -24,6 +24,9 @@ public class PlayerMovement4 : MonoBehaviour
     public Transform bodyChild;
     public Camera mainCam;
 
+    [HideInInspector]
+    public bool HasMoved;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -36,6 +39,12 @@ public class PlayerMovement4 : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
+
+        if (moveInput.magnitude > 0.1f)
+        {
+            HasMoved = true;
+        }
+        
     }
 
     public void OnDash(InputAction.CallbackContext context)
