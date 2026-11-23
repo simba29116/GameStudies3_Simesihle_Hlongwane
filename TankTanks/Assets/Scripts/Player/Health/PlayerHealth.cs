@@ -1,26 +1,30 @@
 using UnityEngine;
 using UnityEngine.UI;
-public class playerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 100;
     public int currentHealth;
     public Image HealthBar;
-    public FadeCode fadeCode; 
-    public GameObject gameOverScreen; 
+    public FadeCode fadeCode;
+    public GameObject gameOverScreen;
+
 
     private bool isDead = false;
+
 
     void Start()
     {
         gameOverScreen.SetActive(false);
         currentHealth = maxHealth;
 
+
     }
 
-     
+
+
     void Die()
     {
-        
+
         if (currentHealth <= 0 && !isDead)
         {
             isDead = true;
@@ -32,7 +36,7 @@ public class playerHealth : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        HealthBar.fillAmount = Mathf.Clamp((float)currentHealth / maxHealth, 0, 1 );
+        HealthBar.fillAmount = Mathf.Clamp((float)currentHealth / maxHealth, 0, 1);
         Die();
     }
 }

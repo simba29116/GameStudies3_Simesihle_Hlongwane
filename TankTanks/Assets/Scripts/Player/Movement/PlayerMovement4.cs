@@ -26,6 +26,7 @@ public class PlayerMovement4 : MonoBehaviour
 
     [HideInInspector]
     public bool HasMoved;
+    public bool HasDashed;
 
     private void Awake()
     {
@@ -52,6 +53,7 @@ public class PlayerMovement4 : MonoBehaviour
         if (context.performed && !isDashing && dashCooldownTimer <= 0f)
         {
             StartCoroutine(Dash());
+            HasDashed = true;
         }
     }
 

@@ -4,7 +4,7 @@ using UnityEngine.AdaptivePerformance;
 
 public class Damage : MonoBehaviour
 {
-    public playerHealth pHealth;
+    public PlayerHealth pHealth;
     public int damage; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +21,7 @@ public class Damage : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<playerHealth>().currentHealth -= damage;
+            other.gameObject.GetComponent<PlayerHealth>().currentHealth -= damage;
             Debug.Log("damage taken");
         }
     }

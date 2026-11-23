@@ -56,6 +56,13 @@ public class EnemyAI : MonoBehaviour
 
         currentState = AIState.Patrol;
 
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+        }
+
         patrolStartPosition = transform.position;
         patrolTargetPosition =
             patrolStartPosition + transform.forward * patrolDistance;

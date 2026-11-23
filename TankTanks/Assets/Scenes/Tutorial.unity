@@ -5100,7 +5100,7 @@ PrefabInstance:
       objectReference: {fileID: 1474186488}
     - target: {fileID: 6032969670590274973, guid: ab81e5a4cfdeff141b08fdd80506be57, type: 3}
       propertyPath: maxHealth
-      value: 189
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 6032969670590274973, guid: ab81e5a4cfdeff141b08fdd80506be57, type: 3}
       propertyPath: gameOverScreen

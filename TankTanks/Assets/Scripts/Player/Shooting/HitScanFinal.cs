@@ -42,6 +42,13 @@ public class HitScanFinal : MonoBehaviour
     public Image HeatBar;
     public Image OverheatWarning;
 
+    [Header("Infinite Ammo UI")]
+    public Image InfiniteAmmoBar;
+
+    private float infiniteAmmoDuration;
+    private float infiniteAmmoTimeRemaining;
+    private bool infiniteAmmoActive; 
+
     [Header(("Powerup InfiniteAmmo"))]
     private Coroutine infiniteAmmoCoroutine;
     private float originalHeatPerShot;
@@ -77,10 +84,17 @@ public class HitScanFinal : MonoBehaviour
 
     private void Start()
     {
+
         currentSpread = BaseSpread;
 
         UpdateHeatUI();
         showimage();
+
+        if (InfiniteAmmoBar != null)
+        {
+            InfiniteAmmoBar.fillAmount = 0f;
+            InfiniteAmmoBar.gameObject.SetActive(false);
+        }
     }
 
     private void OnEnable()
@@ -131,7 +145,19 @@ public class HitScanFinal : MonoBehaviour
         }
 
 
-        currentSpread = Mathf.MoveTowards(currentSpread,BaseSpread,SpreadRecoveryRate * Time.deltaTime); 
+        currentSpread = Mathf.MoveTowards(currentSpread,BaseSpread,SpreadRecoveryRate * Time.deltaTime);
+
+
+        if (infiniteAmmoActive)
+        {
+            infiniteAmmoTimeRemaining -= Time.deltaTime;
+
+            if (InfiniteAmmoBar != null)
+            {
+                InfiniteAmmoBar.fillAmount =
+                    infiniteAmmoTimeRemaining / infiniteAmmoDuration;
+            }
+        }
     }
 
     public void Shoot()
@@ -167,7 +193,7 @@ public class HitScanFinal : MonoBehaviour
 
             SpawnImpact(hit);
             //Damage Enemy 
-            EnemyHealth enemyHealth = hit.collider.GetComponentInParent<EnemyHealth>();
+            EnemyHealth2 enemyHealth = hit.collider.GetComponentInParent<EnemyHealth2>();
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(Damage);
@@ -365,11 +391,29 @@ public class HitScanFinal : MonoBehaviour
 
         HeatPerShot = 0f;
 
+        infiniteAmmoDuration = duration;
+        infiniteAmmoTimeRemaining = duration;
+        infiniteAmmoActive = true;
+
+        if (InfiniteAmmoBar != null)
+        {
+            InfiniteAmmoBar.gameObject.SetActive(true);
+            InfiniteAmmoBar.fillAmount = 1f;
+        }
+
         Debug.Log("Infinite Ammo Started");
 
         yield return new WaitForSeconds(duration);
 
         HeatPerShot = originalHeatPerShot;
+
+        infiniteAmmoActive = false;
+
+        if (InfiniteAmmoBar != null)
+        {
+            InfiniteAmmoBar.fillAmount = 0f;
+            InfiniteAmmoBar.gameObject.SetActive(false);
+        }
 
         Debug.Log("Infinite Ammo Ended");
 

@@ -30,6 +30,8 @@ public class TutorialManager : MonoBehaviour
 
         yield return MovementStep();
 
+        yield return MovementStep2();
+
         yield return ShootingStep();
 
         yield return KillEnemiesStep();
@@ -42,6 +44,15 @@ public class TutorialManager : MonoBehaviour
         tutorialText.text = "Move using WASD";
 
         yield return new WaitUntil(() => player.HasMoved);
+
+        yield return new WaitForSeconds(1f);
+    }
+
+    IEnumerator MovementStep2()
+    {
+        tutorialText.text = "Dash using Space";
+
+        yield return new WaitUntil(() => player.HasDashed);
 
         yield return new WaitForSeconds(1f);
     }

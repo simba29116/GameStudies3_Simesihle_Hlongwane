@@ -7,7 +7,7 @@ public class HealthPickup : PickUpBase
 
     protected override void ApplyEffect(GameObject player)
     {
-        playerHealth health = player.GetComponent<playerHealth>();
+        PlayerHealth health = player.GetComponent<PlayerHealth>();
 
         if (health == null)
             return;

@@ -444,6 +444,7 @@ GameObject:
   - component: {fileID: 866753372482350217}
   - component: {fileID: 8001536493496440960}
   - component: {fileID: 153392603016622435}
+  - component: {fileID: 3821682929185277537}
   - component: {fileID: 8112425345221913411}
   - component: {fileID: 3422983351106628466}
   m_Layer: 7
@@ -495,12 +496,30 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4784362050891306416}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55dd96d692b97be438950b191c514272, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 50
+--- !u!114 &3821682929185277537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784362050891306416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23ebe563f4970de4685428ae21f26c6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth2
+  maxHealth: 50
+  commonDropTag: Health
+  rareDropTag: InifiniteAmmo
+  noDropChance: 30
+  commonDropChance: 40
+  rareDropChance: 20
 --- !u!54 &8112425345221913411
 Rigidbody:
   m_ObjectHideFlags: 0

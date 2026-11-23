@@ -67,6 +67,7 @@ GameObject:
   - component: {fileID: 1624235407395951335}
   - component: {fileID: 8489395758980708015}
   - component: {fileID: 1046004037279578556}
+  - component: {fileID: 5559064389975220733}
   - component: {fileID: 3279277658111509489}
   - component: {fileID: 3866716774700612543}
   - component: {fileID: 6052950959708013686}
@@ -188,8 +189,8 @@ MonoBehaviour:
   firePoint: {fileID: 7876570742706252890}
   bulletPrefab: {fileID: 7948516945893524769, guid: 9cccb1114d8681640acf5b73cf81374e, type: 3}
   fireRate: 1
-  bulletSpeed: 20
---- !u!114 &3279277658111509489
+  bulletSpeed: 25.7
+--- !u!114 &5559064389975220733
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -197,6 +198,24 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2276624799620020008}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23ebe563f4970de4685428ae21f26c6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth2
+  maxHealth: 70
+  commonDropTag: Health
+  rareDropTag: InifiniteAmmo
+  noDropChance: 10
+  commonDropChance: 50
+  rareDropChance: 40
+--- !u!114 &3279277658111509489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2276624799620020008}
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55dd96d692b97be438950b191c514272, type: 3}
   m_Name: 
@@ -228,9 +247,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   shootingDistance: 15
-  roamSpeed: 3.5
-  patrolSpeed: 4
-  chaseSpeed: 6
+  roamSpeed: 7
+  patrolSpeed: 7
+  chaseSpeed: 14
   canShootPlayer: 0
 --- !u!195 &6052950959708013686
 NavMeshAgent:
